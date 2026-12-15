@@ -1,0 +1,267 @@
+/* **************************************************/
+/*            LaVuelta2026                         */
+/*         Estilos generales                       */
+/* **************************************************/
+/*   DATOS ESTUDIANTE                              */
+/* -------------------------------------------------*/
+/* Nombre y Apellidos: José David Cabo Stroup      */
+/* Correo electrónico (uniovi): UO300535@uniovi.es */
+/* Grupo de laboratorio: L-08                      */
+/* **************************************************/
+
+/* Especificidad: 002 */
+section:has(> picture) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1em;
+}
+
+/* Especificidad: 003 */
+section:has(> picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 003 */
+section:has(> picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 003 */
+section:has(> picture) > ul {
+    order: 2;
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Especificidad: 002 */
+section:has(> video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* P10: la cuadrícula corresponde a secciones con h3, como la alineación. Especificidad: 004 */
+section:has(> h3):has(> article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 005 */
+section:has(> h3):has(> article + article) > h3 {
+    grid-column: 1 / -1;
+}
+
+/* P10, ejercicio 5: contenedor del mapa adaptable al ancho disponible. Especificidad: 003 */
+main > section > div {
+    width: 100%;
+    height: 30em;
+    max-height: 70vh;
+}
+
+/* Ejercicio 6: estructura general mediante Grid. */
+/* Especificidad: 000 */
+* {
+    box-sizing: border-box;
+}
+
+/* Especificidad: 001 */
+body {
+    display: grid;
+    grid-template-areas: "cabecera" "herramientas" "migas" "contenido" "pie";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Ejercicios 6 y 7: cabecera y pie como elementos Grid y contenedores Flexbox. */
+/* Especificidad: 002 */
+body > header {
+    grid-area: cabecera;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    padding: 1em 2em;
+}
+
+/* Especificidad: 004 */
+body > div:has(search) + nav {
+    grid-area: migas;
+    padding: 0 2em;
+}
+
+/* Especificidad: 002 */
+body > main {
+    grid-area: contenido;
+    min-width: 0;
+    padding: 1em 2em;
+}
+
+/* Especificidad: 002 */
+body > footer {
+    grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 1em 2em;
+}
+
+/* Especificidad: 003, 003 */
+body > header > h1,
+body > footer > p {
+    margin: 0;
+}
+
+/* Especificidad: 003 */
+body > header > nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 0.75em;
+}
+
+/* P9: botón y buscador. Especificidad: 002 */
+header > button {
+    display: none;
+}
+
+/* Herramientas: buscador y acceso a administración. Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    max-width: 100%;
+    padding: 1em 2em;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 0.0625em solid #002244; /* Color principal de la paleta; valor explícito para su comprobación por el validador CSS. */
+}
+
+/* Especificidad: 002 */
+form fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: 0;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    margin: 0;
+    padding: 1em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0.5em 0;
+}
+
+/* Especificidad: 003 */
+form > fieldset > label {
+    margin-top: 0.5em;
+}
+
+/* Especificidad: 003, 003, 003 */
+form > fieldset > input,
+form > fieldset > select,
+form > fieldset > textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Especificidad: 003 */
+form > fieldset > button {
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1em;
+}
+
+/* Ejercicio 9.1: tabletas. */
+@media (max-width: 1024px) {
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /* ADVERTENCIA: redefinición de display: none en escritorio; block heredado de tableta en móvil por requisito del enunciado. */
+        margin-bottom: 0.5em; /* ADVERTENCIA: valor inicial 0; se conserva en móvil por requisito del enunciado. */
+    }
+
+    /* Especificidad: 003 */
+    body > header > nav {
+        display: none; /* ADVERTENCIA: redefinición del valor flex de escritorio. */
+        width: 100%; /* ADVERTENCIA: redefinición de la propiedad con valor original auto (inicial). */
+    }
+
+    /* Especificidad: 013 */
+    body > header > nav.abierto {
+        display: flex; /* ADVERTENCIA: redefinición del valor none del menú cerrado. */
+        flex-direction: column; /* ADVERTENCIA: redefinición del valor row de escritorio. */
+        gap: 1em; /* ADVERTENCIA: redefinición del valor 0.75em de escritorio. */
+    }
+
+    /* Especificidad: 004 */
+    section:has(> h3):has(> article + article) {
+        grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 002, 002 */
+    body > header,
+    div:has(search) {
+        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original row */
+    }
+
+    /* Especificidad: 004 */
+    body > div:has(search) + nav {
+        display: none; /* ADVERTENCIA: redefinición de la propiedad con valor original block (navegador) */
+    }
+
+    /* Especificidad: 001 */
+    video {
+        width: 100%; /* ADVERTENCIA: redefinición de la propiedad con valor original auto (inicial) */
+    }
+}
+
+/* Ejercicio 9.2: móviles; se conservan las reglas de tableta que siguen siendo válidas. */
+@media (max-width: 768px) {
+    /* Especificidad: 004 */
+    section:has(> h3):has(> article + article) {
+        grid-template-columns: 1fr; /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) en tabletas; repeat(4, 1fr) en escritorio */
+    }
+
+    /* Especificidad: 002, 002, 002, 002 */
+    div:has(search),
+    body > header,
+    body > main,
+    body > footer {
+        padding-left: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 2em */
+        padding-right: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 2em */
+    }
+
+    /* Especificidad: 001 */
+    audio {
+        width: 100%; /* ADVERTENCIA: redefinición de la propiedad con valor original auto (inicial) */
+    }
+
+    /* P10, ejercicio 1: carrusel. Especificidad: 003 */
+    article h2 + img {
+        width: 100%; /* ADVERTENCIA: redefinición de la propiedad con valor original auto (inicial) */
+    }
+}
+
+

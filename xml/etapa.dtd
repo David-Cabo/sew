@@ -1,0 +1,47 @@
+<!ELEMENT etapa (nombre-etapa,numero-etapa,longitud-etapa,fecha,tiempo-ganador,velocidad-media,desnivel,nombre-salida,nombre-meta,tipo-etapa,referencias,galeria-fotos,galeria-videos,galeria-podcasts,salida,meta,hitos,puntos,clasificados-etapa,clasificados-general,clasificados-equipos)>
+<!ELEMENT nombre-etapa (#PCDATA)>
+<!ELEMENT numero-etapa (#PCDATA)>
+<!ELEMENT longitud-etapa (#PCDATA)>
+<!ATTLIST longitud-etapa unidades CDATA #IMPLIED>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT tiempo-ganador (#PCDATA)>
+<!ELEMENT velocidad-media (#PCDATA)>
+<!ATTLIST velocidad-media unidades CDATA #IMPLIED>
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidades CDATA #IMPLIED>
+<!ELEMENT nombre-salida (#PCDATA)>
+<!ELEMENT nombre-meta (#PCDATA)>
+<!ELEMENT tipo-etapa (#PCDATA)>
+<!ELEMENT referencias (referencia,referencia,referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+<!ELEMENT galeria-fotos (foto,foto?,foto?,foto?,foto?)>
+<!ELEMENT foto (#PCDATA)>
+<!ELEMENT galeria-videos (video,video?,video?)>
+<!ELEMENT video (#PCDATA)>
+<!ELEMENT galeria-podcasts (podcast,podcast?,podcast?)>
+<!ELEMENT podcast (#PCDATA)>
+<!ELEMENT salida (longitud,latitud,altitud)>
+<!ELEMENT meta (longitud,latitud,altitud)>
+<!ELEMENT hitos (puerto+,sprint+)>
+<!ELEMENT puerto (longitud,latitud,altitud,distancia)>
+<!ATTLIST puerto categoria CDATA #REQUIRED>
+<!ATTLIST puerto bonificado CDATA #REQUIRED>
+<!ELEMENT sprint (longitud,latitud,altitud,distancia)>
+<!ATTLIST sprint bonificado CDATA #REQUIRED>
+<!ELEMENT puntos (punto+)>
+<!ELEMENT punto (longitud,latitud,altitud,distancia)>
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidades CDATA #IMPLIED>
+<!ELEMENT latitud (#PCDATA)>
+<!ATTLIST latitud unidades CDATA #IMPLIED>
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidades CDATA #IMPLIED>
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidades CDATA #IMPLIED>
+<!ELEMENT clasificados-etapa (clasificado,clasificado,clasificado)>
+<!ELEMENT clasificados-general (clasificado,clasificado,clasificado)>
+<!ELEMENT clasificado (#PCDATA)>
+<!ATTLIST clasificado dif CDATA #IMPLIED>
+<!ELEMENT clasificados-equipos (equipo,equipo,equipo)>
+<!ELEMENT equipo (#PCDATA)>
+<!ATTLIST equipo dif CDATA #IMPLIED>

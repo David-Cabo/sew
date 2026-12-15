@@ -1,0 +1,176 @@
+/* **************************************************/
+/*            LaVuelta2026                         */
+/*         Estilos generales                       */
+/* **************************************************/
+/*   DATOS ESTUDIANTE                              */
+/* -------------------------------------------------*/
+/* Nombre y Apellidos: José David Cabo Stroup      */
+/* Correo electrónico (uniovi): UO300535@uniovi.es */
+/* Grupo de laboratorio: L-08                      */
+/* **************************************************/
+
+/*
+Gama cromática:
+- Principal: #002244
+- Secundario: #FFF4CC
+- Blanco: #FFFFFF
+- Negro: #000000
+
+Combinaciones que cumplen AAA para texto normal:
+- Principal y blanco: contraste aproximado de 16:1.
+- Principal y secundario: contraste aproximado de 14.52:1.
+- Secundario y negro: contraste aproximado de 19.06:1.
+- Blanco y negro: contraste de 21:1.
+*/
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #002244;
+    --color-secundario: #FFF4CC;
+    --color-blanco: #FFFFFF;
+    --color-negro: #000000;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    overflow-wrap: anywhere;
+}
+
+/* Especificidad: 001, 001 */
+header,
+footer {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+}
+
+/* Especificidad: 002, 002 */
+header a,
+footer a {
+    color: var(--color-secundario); /* ADVERTENCIA: color-principal de fondo heredado de header y footer */
+    text-decoration-line: none;
+}
+
+/* Especificidad: 001, 001, 001, 001, 001 */
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-principal); /* ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 010 */
+[aria-current="page"] {
+  font-weight: bold;
+  text-decoration-line: overline;
+}
+
+/* Especificidad: 004 */
+header + div:has(search) + nav > ol {
+    list-style: none;
+    font-size: 0.8em;
+    padding-left: 0;
+}
+
+/* Especificidad: 005 */
+header + div:has(search) + nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 015 */
+header + div:has(search) + nav > ol > li:last-child {
+    font-weight: bold;
+}
+
+/* Especificidad: 014, 014 */
+section:has(> picture) > ul > li:first-child,
+section:has(> picture) > ul > li:nth-child(3) {
+    font-size: 1.25em;
+}
+
+/* Especificidad: 014, 014 */
+section:has(> picture) > ul > li:first-child,
+section:has(> picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Especificidad: 001 */
+table {
+    border-collapse: collapse;
+    max-width: 100%;
+}
+
+/* Especificidad: 001, 001 */
+th,
+td {
+    border: 0.0625em solid var(--color-principal);
+    padding: 0.5em;
+    text-align: left;
+}
+
+/* Especificidad: 002 */
+thead th {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+}
+
+/* Especificidad: 001 */
+caption {
+    font-weight: bold;
+    text-align: left;
+    padding-bottom: 0.5em;
+}
+
+/* Enlaces del contenido y de las migas: contraste AAA sobre el fondo blanco. */
+/* Especificidad: 002, 005 */
+main a,
+body > header + div:has(search) + nav a {
+    color: var(--color-principal); /* ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 001, 001, 001, 001 */
+picture,
+img,
+video,
+audio {
+    max-width: 100%;
+}
+
+/* Especificidad: 001, 001 */
+img,
+video {
+    height: auto;
+}
+
+/* Especificidad: 001, 001, 001, 001 */
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+/* Especificidad: 001 */
+textarea {
+    min-height: 6em;
+    resize: vertical;
+}
+
+/* P9. Especificidad: 011 */
+input[type="search"] {
+    border: none;
+}
+
+/* Especificidad: 001 */
+mark {
+    color: var(--color-negro);
+    background-color: var(--color-secundario);
+}
+
+/* Especificidad: 002 */
+mark a {
+    color: var(--color-principal); /* ADVERTENCIA: fondo secundario heredado de mark; contraste AAA. */
+}

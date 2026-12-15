@@ -1,0 +1,153 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ciclista</title>
+
+    <meta name="author" content="José David Cabo Stroup" />
+    <meta name="description" content="Documento ciclista.html del proyecto LaVuelta2026" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" href="multimedia/lavuelta_icono.ico" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html" title="Página de inicio de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" title="Información sobre el ciclista" aria-current="page">Ciclista</a>
+            <a href="equipo.html" title="Información sobre el equipo">Equipo</a>
+            <a href="etapa.html" title="Información sobre la etapa">Etapa</a>
+            <a href="meteorologia.html" title="Información sobre el tiempo meteorológico">Meteorología</a>
+            <a href="clasificaciones.php" title="Información sobre las clasificaciones">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos de LaVuelta2026">Juegos</a>
+            <a href="ayuda.html" title="Información de ayuda de LaVuelta2026">Ayuda</a>
+        </nav>
+    </header>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="Icono de una lupa" width="16" height="16"></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+        </search>
+        <a href="php/admin.php" title="Administración de LaVuelta2026">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16"> Admin
+        </a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a></li>
+            <li> >> </li>
+            <li>Ciclista</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Attila Valter</h2>
+
+        <section>
+            <h3>Datos Personales</h3>
+            <ul>
+                <li>Attila Valter</li>
+                <li>12/06/1998</li>
+                <li>Hungría</li>
+                <li>Bahrain Victorious</li>
+                <li>78</li>
+            </ul>
+            <picture>
+                <source media="(max-width: 768px)" srcset="multimedia/ciclista-mobile.png" width="100" height="152" />
+                <source media="(max-width: 1024px)" srcset="multimedia/ciclista-tablet.png" width="200" height="303" />
+                <img src="multimedia/ciclista.png" width="300" height="455"
+                    alt="Imagen oficial de Attila Valter con el maillot de Bahrain Victorious" />
+            </picture>
+        </section>
+        <section>
+            <h3>Datos equipos</h3>
+            <ol>
+                <li>Bahrain Victorious</li>
+                <li>Team Visma | Lease a Bike</li>
+                <li>Jumbo-Visma</li>
+            </ol>
+        </section>
+
+        <section>
+            <h3>Temporada 2025</h3>
+            <table>
+                <caption>Resultados de la temporada 2025: victorias y puestos</caption>
+                <thead>
+                    <tr>
+                        <th id="concepto" scope="col">Dato</th>
+                        <th id="resultado" scope="col">Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th id="victorias-etapa" scope="row">Victorias de etapa</th>
+                        <td headers="victorias-etapa resultado">0</td>
+                    </tr>
+                    <tr>
+                        <th id="victorias-general" scope="row">Victorias en clasificación general</th>
+                        <td headers="victorias-general resultado">0</td>
+                    </tr>
+                    <tr>
+                        <th id="strade" scope="row">Puesto en Strade Bianche</th>
+                        <td headers="strade resultado">22</td>
+                    </tr>
+                    <tr>
+                        <th id="nacional-crono" scope="row">Puesto nacional contrarreloj</th>
+                        <td headers="nacional-crono resultado">2</td>
+                    </tr>
+                    <tr>
+                        <th id="nacional-ruta" scope="row">Puesto nacional en ruta</th>
+                        <td headers="nacional-ruta resultado">13</td>
+                    </tr>
+                    <tr>
+                        <th id="noruega" scope="row">Puesto en Tour of Norway</th>
+                        <td headers="noruega resultado">14</td>
+                    </tr>
+                    <tr>
+                        <th id="itzulia" scope="row">Puesto en Itzulia</th>
+                        <td headers="itzulia resultado">27</td>
+                    </tr>
+                    <tr>
+                        <th id="polonia" scope="row">Puesto en Tour de Pologne</th>
+                        <td headers="polonia resultado">23</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h3>Multimedia</h3>
+            <p>Equipo <a href="https://www.lavuelta.es/es/equipo/TBV/bahrain-victorious"
+                    title="Página principal del equipo Bahrain Victorious en el sitio oficial de LaVuelta2026"> Bahrain
+                    Victorious</a></p>
+            <video controls poster="multimedia/poster-equipo.png">
+                <source src="multimedia/equipo-video.mp4" type="video/mp4" />
+                <source src="multimedia/equipo-video.webm" type="video/webm" />
+                Su navegador no soporta el elemento vídeo
+            </video>
+            <audio controls>
+                <source src="multimedia/equipo_audio.mp3" type="audio/mpeg" />
+                <source src="multimedia/equipo_audio.wav" type="audio/wav" />
+                Su navegador no soporta el elemento audio
+            </audio>
+        </section>
+
+    </main>
+    <footer>
+        <p>José David Cabo Stroup</p>
+        <address><a href="mailto:UO300535@uniovi.es">UO300535@uniovi.es</a></address>
+    </footer>
+</body>
+
+</html>

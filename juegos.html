@@ -1,0 +1,137 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026: Juegos</title>
+
+    <meta name="author" content="José David Cabo Stroup" />
+    <meta name="description" content="Documento juegos.html del proyecto LaVuelta2026" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" href="multimedia/lavuelta_icono.ico" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/formulario.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html" title="Página de inicio de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" title="Información sobre el ciclista">Ciclista</a>
+            <a href="equipo.html" title="Información sobre el equipo">Equipo</a>
+            <a href="etapa.html" title="Información sobre la etapa">Etapa</a>
+            <a href="meteorologia.html" title="Información sobre el tiempo meteorológico">Meteorología</a>
+            <a href="clasificaciones.php" title="Información sobre las clasificaciones">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos de LaVuelta2026" aria-current="page">Juegos</a>
+            <a href="ayuda.html" title="Información de ayuda de LaVuelta2026">Ayuda</a>
+        </nav>
+    </header>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="Icono de una lupa" width="16" height="16"></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+        </search>
+        <a href="php/admin.php" title="Administración de LaVuelta2026">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16"> Admin
+        </a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a></li>
+            <li> >> </li>
+            <li>Juegos</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Juegos</h2>
+
+        <h3>¿Conoces la etapa?</h3>
+
+        <p>Este juego consta de 10 preguntas sobre la etapa 5 de La Vuelta 2026.</p>
+
+        <form>
+            <fieldset>
+                <legend>Etapa 5: Falset. Costa Daurada - Roquetes. Terres de L'Ebre</legend>
+                <label for="numero">1. ¿Cuál es el número de la etapa?</label>
+                <input type="number" id="numero" min="1" max="21" required name="numero">
+                <label for="fecha">2. ¿En qué fecha se celebra la etapa?</label>
+                <input type="date" id="fecha" required name="fecha">
+                <label for="salida">3. ¿Cuál es el lugar de salida?</label>
+                <select id="salida" required name="salida">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Falset - Costa Daurada">Falset - Costa Daurada</option>
+                    <option value="Marçà">Marçà</option>
+                    <option value="Reus">Reus</option>
+                </select>
+                <label for="llegada">4. ¿Cuál es el lugar de llegada?</label>
+                <select id="llegada" required name="llegada">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Roquetes - Terres de l'Ebre">Roquetes - Terres de l'Ebre</option>
+                    <option value="Tortosa">Tortosa</option>
+                    <option value="Amposta">Amposta</option>
+                </select>
+                <fieldset>
+                    <legend>5. ¿Qué tipo de etapa es?</legend>
+                    <label for="ondulada">
+                        <input type="radio" id="ondulada" value="ondulada" required name="tipo-etapa"> Ondulada</label>
+                    <label for="ondulada-alto">
+                        <input type="radio" id="ondulada-alto" value="ondulada-alto" name="tipo-etapa"> Ondulada con final en alto</label>
+                    <label for="llana">
+                        <input type="radio" id="llana" value="llana" name="tipo-etapa"> Llana</label>
+                    <label for="media">
+                        <input type="radio" id="media" value="media-montana" name="tipo-etapa"> Media montaña</label>
+                    <label for="montana">
+                        <input type="radio" id="montana" value="montana" name="tipo-etapa"> Montaña</label>
+                    <label for="individual">
+                        <input type="radio" id="individual" value="contrarreloj-individual" name="tipo-etapa"> Contrarreloj individual</label>
+                    <label for="equipos">
+                        <input type="radio" id="equipos" value="contrarreloj-equipos" name="tipo-etapa"> Contrarreloj por equipos</label>
+                </fieldset>
+                <fieldset>
+                    <legend>6. ¿Qué opción reúne los hitos de la etapa? Marca solo una.</legend>
+                    <label for="puerto">
+                        <input type="checkbox" id="puerto" value="puerto" name="hitos"> Puerto de montaña</label>
+                    <label for="especial">
+                        <input type="checkbox" id="especial" value="especial" name="hitos"> Puerto de categoría especial</label>
+                    <label for="sprint">
+                        <input type="checkbox" id="sprint" value="sprint" name="hitos"> Sprint intermedio</label>
+                    <label for="bonificado">
+                        <input type="checkbox" id="bonificado" value="bonificado" name="hitos"> Sprint bonificado</label>
+                    <label for="puerto-sprint-bonificado">
+                        <input type="checkbox" id="puerto-sprint-bonificado" value="puerto-sprint-bonificado" name="hitos"> Puerto de montaña y sprint bonificado</label>
+                    <label for="sin-hitos">
+                        <input type="checkbox" id="sin-hitos" value="sin-hitos" name="hitos"> Sin hitos</label>
+                </fieldset>
+                <label for="dureza">7. Valora la dureza de la etapa (1-10):</label>
+                <input type="range" id="dureza" min="1" max="10" value="5" name="dureza">
+                <label for="longitud">8. ¿Cuántos kilómetros tiene la etapa?</label>
+                <input type="number" id="longitud" min="0" step="0.1" required name="longitud">
+                <label for="desnivel">9. ¿Cuál es el desnivel acumulado en metros?</label>
+                <input type="number" id="desnivel" min="0" step="1" required name="desnivel">
+                <label for="descripcion">10. Describe brevemente la etapa:</label>
+                <textarea id="descripcion" name="descripcion"></textarea>
+                <label for="participante">Nombre del participante:</label>
+                <input type="text" id="participante" required name="participante">
+                <button type="submit">Enviar respuestas</button>
+            </fieldset>
+        </form>
+
+    </main>
+    <footer>
+        <p>José David Cabo Stroup</p>
+        <address><a href="mailto:UO300535@uniovi.es">UO300535@uniovi.es</a></address>
+    </footer>
+</body>
+
+</html>
